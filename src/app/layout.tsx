@@ -9,8 +9,10 @@ import Footer from '@/components/layout/Footer/Footer';
 import Main from '@/components/layout/Main/Main';
 
 import type { Metadata } from 'next';
-
+import { getStudentApi } from '@/api/studentsApi';
+import type StudentInterface from '@/types/StudentInterface';
 import '@/styles/globals.scss';
+
 
 export const metadata: Metadata = {
   title: 'Вэб разработка ВКИ - Next.js шаблон',
@@ -27,6 +29,17 @@ const RootLayout = async ({ children }: Readonly<{ children: React.ReactNode }>)
       groups = await getGroupsApi();
       console.log('Groups', groups);
       return groups;
+    },
+  });
+    let students: StudentInterface[];
+
+  // выполняется на сервере - загрузка групп
+  await queryClient.prefetchQuery({
+    queryKey: ['students'],
+    queryFn: async () => {
+      students = await getStudentApi();
+      console.log('Students', students);
+      return students;
     },
   });
 
